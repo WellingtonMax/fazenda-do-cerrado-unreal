@@ -47,9 +47,22 @@ int main(){
     f.sell();assert(f.inv.coins==12&&f.inv.crops==0);assert(f.buy()&&f.inv.coins==9&&f.inv.seeds==24);
     std::cout<<"Cultivation: one contact, planting, watering, two wet days, harvest and economy\n";
     for(auto p:StartingResources){aim(f,p.first);f.selected=p.second==Resource::Tree?Tool::Axe:p.second==Resource::Rock?Tool::Pickaxe:Tool::Sickle;
-        assert(f.use());Finish(f);assert(f.at(p.first)->resource==Resource::None);assert(!f.use());}
-    assert(f.inv.wood==9&&f.inv.stone==4&&f.inv.fiber==3);
-    std::cout<<"All five tools and seeds: valid targeting, inventory, resource removal\n";
+        if(p.second==Resource::Tree){
+            for(int i=0;i<3;i++){
+                const auto before=Encode(f);
+                assert(!f.use()&&f.last==Result::ProtectedTree&&!f.swing.active);
+                assert(f.apply(Tool::Axe,p.first)==Result::ProtectedTree);
+                assert(Encode(f)==before); // no persistent mutation
+                Run(f,.9);
+                assert(f.at(p.first)->resource==Resource::Tree&&!f.passable(Farm::center(p.first)));
+            }
+            assert(f.inv.wood==0);
+            auto saved=reload(f);assert(saved.at(p.first)->resource==Resource::Tree&&!saved.passable(Farm::center(p.first)));
+            assert(saved.inv.wood==0);
+        }else{assert(f.use());Finish(f);assert(f.at(p.first)->resource==Resource::None);assert(!f.use());}
+    }
+    assert(f.inv.wood==0&&f.inv.stone==4&&f.inv.fiber==3);
+    std::cout<<"Tools and seeds: protected living trees, inventory, valid rock/weed removal\n";
     f.feet={500,430};assert(f.interact());Run(f,.2);assert(!f.inside&&f.doorFrame()>=1);
     auto doorPre=reload(f);assert(!doorPre.inside&&doorPre.doorPhase==0);
     Run(f,.25);assert(f.inside&&f.doorPhase==2);Run(f,.5);assert(f.doorPhase==0&&f.inside);
@@ -68,7 +81,7 @@ int main(){
         uint8_t flags=0,growth=0,resource=0;
         if(x==10&&y==6){flags=7;growth=1;}
         if(x==13&&y==9){flags=1;}
-        for(auto entry:LegacyResources)if(entry.first==Cell{x,y}&&!(x==21&&y==10))resource=uint8_t(entry.second);
+        for(auto entry:LegacyResources)if(entry.first==Cell{x,y}&&!(x==21&&y==10)&&!(x==3&&y==8))resource=uint8_t(entry.second);
         old.insert(old.end(),{flags,growth,resource});
     }
     Farm migrated;assert(Decode(old.data(),old.size(),migrated));
@@ -76,6 +89,7 @@ int main(){
     assert(migrated.at({13,9})->tilled&&migrated.at({31,10})->resource==Resource::None);
     assert(migrated.at({31,22})->resource==Resource::Rock&&migrated.at({21,10})->cultivated);
     assert(reload(migrated).at({10,29})->planted);
+    assert(migrated.at({3,8})->resource==Resource::None&&reload(migrated).at({3,8})->resource==Resource::None);
     std::cout<<"V1 save migrated: previous crop, moisture and removed resources preserved\n";
     std::cout<<"PASS\n";
 }

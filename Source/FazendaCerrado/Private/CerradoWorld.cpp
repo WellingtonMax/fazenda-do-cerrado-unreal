@@ -42,7 +42,10 @@ void ACerradoWorld::Tick(float Dt){
     Listen(Dt);bool Pending=Farm.swing.active&&!Farm.swing.applied;auto SwingCopy=Farm.swing;
     Farm.tick(Dt);
     if(Pending&&(Farm.swing.applied||!Farm.swing.active)){
-        UpdateTile(SwingCopy.cell);RefreshCell(SwingCopy.cell);Play(FName(HitSounds[int(SwingCopy.tool)]));SetStatus(Farm.last);bDirty=true;
+        if(Farm.last!=Result::ProtectedTree&&Farm.last!=Result::Invalid&&Farm.last!=Result::OutOfSeeds){
+            UpdateTile(SwingCopy.cell);RefreshCell(SwingCopy.cell);Play(FName(HitSounds[int(SwingCopy.tool)]));bDirty=true;
+        }
+        SetStatus(Farm.last);
     }
     if(Farm.day!=OldDay){RefreshGround();bDirty=true;}
     if(Farm.inside!=WasInside){RefreshSceneVisibility();Play(TEXT("DoorSound"));bDirty=true;}
@@ -60,7 +63,7 @@ void ACerradoWorld::Play(FName N){if(USoundBase* S=Sounds.FindRef(N))UGameplaySt
 UTexture2D* ACerradoWorld::GetToolIcon(int Index)const{return ToolIcons.IsValidIndex(Index)?ToolIcons[Index].Get():nullptr;}
 void ACerradoWorld::SetStatus(Result R){
     switch(R){case Result::Tilled:Status=TEXT("Terra cavada.");break;case Result::Planted:Status=TEXT("Semente plantada.");break;
-    case Result::Watered:Status=TEXT("Solo regado.");break;case Result::Wood:Status=TEXT("+3 madeira");break;case Result::Stone:Status=TEXT("+2 pedra");break;
+    case Result::Watered:Status=TEXT("Solo regado.");break;case Result::ProtectedTree:Status=TEXT("Árvore viva: não pode cortar.");break;case Result::Stone:Status=TEXT("+2 pedra");break;
     case Result::Fiber:Status=TEXT("+1 fibra");break;case Result::Harvested:Status=TEXT("+1 colheita");break;
     case Result::OutOfSeeds:Status=TEXT("Sem sementes.");break;default:Status=TEXT("Não é possível usar esta ferramenta aqui.");break;}
 }

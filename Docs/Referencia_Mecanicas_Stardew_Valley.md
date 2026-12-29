@@ -196,7 +196,7 @@ Fontes: [apresentação oficial](https://www.stardewvalley.net/about/), [Friends
 
 Não implementar a derrubada de árvores como fonte rotineira de madeira. A aquisição ocorre por troca/fornecimento consentido junto aos povos originários, conforme diretriz de Daniel/Wellington; alternativas como reaproveitamento de materiais devem ser discutidas, não assumidas.
 
-Fluxo: conhecer fornecedor → consultar oferta e disponibilidade → selecionar contrapartida → confirmar transferência atômica → receber madeira → usar em receita/construção. Árvores vivas mantêm sprite, colisão e estado; o golpe inadequado deve produzir feedback sem conceder recurso nem destruir árvore. O protótipo atual ainda possui remoção de árvores por machado, portanto esta regra requer alteração deliberada antes do MVP público.
+Fluxo: conhecer fornecedor → consultar oferta e disponibilidade → selecionar contrapartida → confirmar transferência atômica → receber madeira → usar em receita/construção. Árvores vivas mantêm sprite, colisão e estado; o golpe inadequado deve produzir feedback sem conceder recurso nem destruir árvore. O protótipo agora bloqueia o machado contra árvores vivas nos dois modelos (C++ e HTML). Não inicia golpe, não altera o território nem concede madeira. A troca ainda não foi implementada; partidas antigas são preservadas sem restaurar árvores removidas ou retirar madeira já registrada.
 
 ### Pesca
 A referência oferece espécies dependentes de local, data, tempo e clima, uso de iscas e equipamento. [Dev Update #25](https://www.stardewvalley.net/dev-update-25/).
@@ -265,7 +265,8 @@ P0/P1 já têm uma base parcial no repositório; confirmar testes e build real U
 - [ ] Recuperação de save pré/pós-contato não reaplica golpe.
 - [ ] Migração de mapa amplia área sem perder células, inventário ou dia.
 - [ ] Caminho até casa, saída e retorno, posição válida após carregamento.
-- [ ] Árvores vivas não são cortadas; troca de madeira realiza custo/retorno uma única vez.
+- [x] Árvores vivas não são cortadas nos modelos C++ e HTML.
+- [ ] Troca de madeira realiza custo/retorno uma única vez; desenho cultural e econômico pendente.
 - [ ] NPC não ocupa parede, conversa não duplica amizade; missão não paga duas vezes.
 - [ ] Snapshot inválido, truncado ou versão desconhecida é rejeitado sem sobrescrever partida válida.
 - [ ] Core C++ e espelho web coincidem em cenários deterministicamente testados.

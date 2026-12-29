@@ -52,14 +52,15 @@ class Farm {
     if(this.passable({x,y:old.y}))this.feet.x=x;if(this.passable({x:this.feet.x,y}))this.feet.y=y;let d=dist(old,this.feet);this.steps+=d;this.moving=d>.01;
   }
   allowed(tool,x,y){let g=this.at(x,y);if(this.inside||!g)return '';
-    if(tool===1)return g.resource===1?'wood':'';if(tool===2)return g.resource===2?'stone':'';if(tool===3)return g.resource===3?'fiber':g.planted&&g.growth>=2?'harvest':'';
+    if(tool===1)return g.resource===1?'protected-tree':'';if(tool===2)return g.resource===2?'stone':'';if(tool===3)return g.resource===3?'fiber':g.planted&&g.growth>=2?'harvest':'';
     if(!g.cultivated||g.resource)return '';if(tool===0)return !g.planted?'till':'';if(tool===4)return !g.wet?'water':'';if(tool===5)return g.tilled&&!g.planted&&this.inv.seeds?'seed':'';return '';
   }
   use(){if(this.swing||this.door||this.inside)return false;let [x,y]=this.target(),r=this.allowed(this.selected,x,y);
+    if(r==='protected-tree'){this.message='Árvore viva: não pode cortar.';return false}
     if(!r){this.message=this.selected===5&&!this.inv.seeds?'Sem sementes.':'Escolha um alvo adequado.';return false}
     this.swing={tool:this.selected,x,y,facing:this.facing,t:0,applied:false};this.moving=false;return true}
   apply(s){const g=this.at(s.x,s.y),r=this.allowed(s.tool,s.x,s.y);
-    switch(r){case 'till':g.tilled=true;this.message='Terra cavada.';break;case 'water':g.wet=true;this.message='Solo regado.';break;case 'seed':g.planted=true;g.growth=0;this.inv.seeds--;this.message='Semente plantada.';break;case 'wood':g.resource=0;this.inv.wood+=3;this.message='+3 madeira';break;case 'stone':g.resource=0;this.inv.stone+=2;this.message='+2 pedra';break;case 'fiber':g.resource=0;this.inv.fiber++;this.message='+1 fibra';break;case 'harvest':g.planted=false;g.growth=0;g.tilled=true;this.inv.crops++;this.message='+1 colheita';break}
+    switch(r){case 'till':g.tilled=true;this.message='Terra cavada.';break;case 'water':g.wet=true;this.message='Solo regado.';break;case 'seed':g.planted=true;g.growth=0;this.inv.seeds--;this.message='Semente plantada.';break;case 'protected-tree':this.message='Árvore viva: não pode cortar.';break;case 'stone':g.resource=0;this.inv.stone+=2;this.message='+2 pedra';break;case 'fiber':g.resource=0;this.inv.fiber++;this.message='+1 fibra';break;case 'harvest':g.planted=false;g.growth=0;g.tilled=true;this.inv.crops++;this.message='+1 colheita';break}
     return r}
   advance(){if(this.swing||this.door)return false;this.day++;this.clock=0;for(const g of this.ground){if(g.planted&&g.wet)g.growth=Math.min(2,g.growth+1);g.wet=false}this.message='Um novo dia começa.';return true}
   interact(){if(this.swing||this.door)return false;const door=this.inside?{x:384,y:443}:{x:500,y:430};
@@ -68,7 +69,7 @@ class Farm {
     this.message='Aproxime-se da porta ou da cama.';return false}
   doorFrame(){if(!this.door)return 0;let f=Math.min(3,Math.floor(this.doorT/.10));return this.door===1?f:3-f}
   tick(dt){dt=clamp(dt,0,.25);this.clock+=dt;if(this.clock>=DAY&&!this.swing&&!this.door)this.advance();let events=[];
-    let s=this.swing;if(s){s.t+=dt;if(!s.applied&&s.t>=.5){this.apply(s);s.applied=true;events.push(HIT[s.tool])}if(s.t>=.8)this.swing=null}
+    let s=this.swing;if(s){s.t+=dt;if(!s.applied&&s.t>=.5){const result=this.apply(s);s.applied=true;if(result&&result!=='protected-tree')events.push(HIT[s.tool])}if(s.t>=.8)this.swing=null}
     if(this.door){this.doorT+=dt;if(this.doorT>=.4){this.doorT=0;if(this.door===1){this.inside=!this.inside;this.feet=this.inside?{x:384,y:443}:{x:500,y:430};this.facing=this.inside?4:0;this.door=2;events.push('DoorSound')}else this.door=0}}
     return events}
   sell(){if(this.swing||this.door)return;this.inv.coins+=this.inv.crops*12;this.inv.crops=0;this.message='Colheita vendida.'}

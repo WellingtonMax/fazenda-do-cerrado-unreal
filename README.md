@@ -14,7 +14,7 @@ A migração para 5.9 preserva a base 5.5 no [commit anterior](https://github.co
 
 Pré-requisitos: Unreal Engine 5.9.x instalado, Visual Studio 2026 (recomendado pela Epic) ou Visual Studio 2022 17.14+, com desenvolvimento de jogos em C++, MSVC e Windows SDK 10.0.22621.0 ou superior (preferencialmente 10.0.26100.0). Não há dependência de marketplace ou plugin pago.
 
-1. Clone ou extraia o repositório.
+1. Clone o repositório com Git (recomendado; obrigatório para empacotar o executável). O ZIP de código-fonte serve para a prévia HTML e preparação do editor.
 2. No PowerShell, na raiz, execute (ajuste a localização do motor):
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\Tools\Setup.ps1 -EngineRoot "C:\Program Files\Epic Games\UE_5.9" -Open
@@ -36,7 +36,7 @@ Pré-requisitos: Unreal Engine 5.9.x instalado, Visual Studio 2026 (recomendado 
 | V / B | Vender colheita / comprar semente |
 | F5 / F9 | Salvar / carregar |
 
-O mapa exterior tem 36 × 34 células de 64 px, com um terreno quadrado de 23 × 23 (529 células cultiváveis, 8,14 vezes as 65 anteriores). A casa tem interior de 12 × 8 células, mobília e porta em quatro estados. A enxada pode ser aplicada repetidamente no solo sem plantas, inclusive já cavado e molhado; as culturas plantadas são protegidas; sementes são consumidas; plantas precisam de dois dias regados; a foice colhe ou remove mato; machado e picareta removem recursos. Cada dia dura 20 minutos de jogo real. O inventário e o progresso são persistidos, sem repetir golpes ao carregar. Partidas V1 são migradas para a área ampliada, preservando inventário, culturas e recursos removidos; os três tiles cultiváveis da antiga borda norte, se utilizados, são transferidos para a borda sul.
+O mapa exterior tem 36 × 34 células de 64 px, com um terreno quadrado de 23 × 23 (529 células cultiváveis, 8,14 vezes as 65 anteriores). A casa tem interior de 12 × 8 células, mobília e porta em quatro estados. A enxada pode ser aplicada repetidamente no solo sem plantas, inclusive já cavado e molhado; as culturas plantadas são protegidas; sementes são consumidas; plantas precisam de dois dias regados; a foice colhe ou remove mato; a picareta remove pedras. Árvores vivas não podem ser cortadas, mantêm colisão e não fornecem madeira; o machado permanece no inventário, sem função de corte. A aquisição de madeira por troca ainda será implementada. Cada dia dura 20 minutos de jogo real. O inventário e o progresso são persistidos, sem repetir golpes ao carregar. Partidas V1 são migradas para a área ampliada, preservando inventário, culturas e recursos removidos; os três tiles cultiváveis da antiga borda norte, se utilizados, são transferidos para a borda sul.
 
 ## Arquitetura e arte
 
@@ -65,7 +65,7 @@ Uma versão de teste baseada em Canvas e JavaScript espelha a lógica C++ e usa 
 
 ### Build distribuível (.exe Win64)
 
-Em um Windows com Unreal Engine 5.9 e Visual Studio C++/Windows SDK:
+Em um Windows com Unreal Engine 5.9, Visual Studio C++/Windows SDK e Git, partindo de um clone do repositório (não do ZIP de código-fonte):
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Tools\Package-Windows.ps1 -EngineRoot "C:\Program Files\Epic Games\UE_5.9" -SmokeTest
 ```

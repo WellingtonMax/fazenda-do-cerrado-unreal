@@ -20,7 +20,7 @@ struct Vec { double x=0,y=0; };
 constexpr std::array<Cell,8> Dirs={{{0,1},{1,1},{1,0},{1,-1},{0,-1},{-1,-1},{-1,0},{-1,1}}};
 enum class Tool:uint8_t{Hoe,Axe,Pickaxe,Sickle,Water,Seed,Count};
 enum class Resource:uint8_t{None,Tree,Rock,Weed};
-enum class Result:uint8_t{None,Tilled,Planted,Watered,Wood,Stone,Fiber,Harvested,Invalid,OutOfSeeds};
+enum class Result:uint8_t{None,Tilled,Planted,Watered,ProtectedTree,Stone,Fiber,Harvested,Invalid,OutOfSeeds};
 struct Ground { uint8_t soil=0,grass=0,variant=0; bool cultivated=false, tilled=false, planted=false, wet=false; uint8_t growth=0; Resource resource=Resource::None; };
 struct TileRef { uint8_t set=0; int index=0; };
 struct Inventory {int seeds=24,wood=0,stone=0,fiber=0,crops=0,coins=0;};
@@ -94,7 +94,7 @@ struct Farm {
   Result allowed(Tool tool,Cell c)const{
     if(inside)return Result::Invalid;
     auto*g=at(c);if(!g)return Result::Invalid;
-    if(tool==Tool::Axe)return g->resource==Resource::Tree?Result::Wood:Result::Invalid;
+    if(tool==Tool::Axe)return g->resource==Resource::Tree?Result::ProtectedTree:Result::Invalid;
     if(tool==Tool::Pickaxe)return g->resource==Resource::Rock?Result::Stone:Result::Invalid;
     if(tool==Tool::Sickle){
       if(g->resource==Resource::Weed)return Result::Fiber;
@@ -114,7 +114,6 @@ struct Farm {
       case Result::Tilled:g->tilled=true;break;
       case Result::Planted:g->planted=true;g->growth=0;--inv.seeds;break;
       case Result::Watered:g->wet=true;break;
-      case Result::Wood:g->resource=Resource::None;inv.wood+=3;break;
       case Result::Stone:g->resource=Resource::None;inv.stone+=2;break;
       case Result::Fiber:g->resource=Resource::None;++inv.fiber;break;
       case Result::Harvested:g->planted=false;g->growth=0;g->tilled=true;++inv.crops;break;
@@ -125,7 +124,7 @@ struct Farm {
   bool use(){
     if(swing.active||doorPhase||inside)return false;
     Cell c=target();auto r=allowed(selected,c);
-    if(r==Result::Invalid||r==Result::OutOfSeeds){last=r;return false;}
+    if(r==Result::Invalid||r==Result::OutOfSeeds||r==Result::ProtectedTree){last=r;return false;}
     swing={true,false,0,selected,c,facing};moving=false;return true;
   }
   static constexpr double Contact=.50, Duration=.80;
