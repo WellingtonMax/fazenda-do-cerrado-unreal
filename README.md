@@ -4,6 +4,10 @@ Protótipo de produção 2D top-down de uma fazenda brasileira, em **Unreal Engi
 
 ![Prévia de composição com os assets reais (não é captura do Unreal)](Docs/Previa_integracao.png)
 
+## Testar agora no navegador
+
+**[Baixar protótipo HTML autocontido](https://github.com/WellingtonMax/fazenda-do-cerrado-unreal/releases/tag/v0.1.0-preview)**. Na seção Assets, baixe `Fazenda_do_Cerrado_Teste.html` e abra no navegador. Funciona offline; não é o executável Unreal.
+
 ## Abrir no Windows
 
 Pré-requisitos: Unreal Engine 5.5 instalado, Visual Studio com desenvolvimento de jogos em C++ e SDK Windows. Não há dependência de marketplace ou plugin pago.
