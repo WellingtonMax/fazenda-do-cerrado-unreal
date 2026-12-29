@@ -1,0 +1,123 @@
+{
+  "status": "estudo para avaliacao visual; nao substitui sprites do runtime",
+  "cell_size": [
+    64,
+    96
+  ],
+  "anchor": [
+    32,
+    90
+  ],
+  "duration_ms": 100,
+  "palette": {
+    ".": "#00000000",
+    "A": "#C28E58FF",
+    "B": "#C17F46FF",
+    "C": "#C27842FF",
+    "D": "#8E703FFF",
+    "E": "#AB6235FF",
+    "F": "#7C6539FF",
+    "G": "#6B6334FF",
+    "H": "#635C30FF",
+    "I": "#A5502EFF",
+    "J": "#914D2AFF",
+    "K": "#6F4E32FF",
+    "L": "#5A5231FF",
+    "M": "#544E2EFF",
+    "N": "#4F4A3BFF",
+    "O": "#4B463CFF",
+    "P": "#853D24FF",
+    "Q": "#733A22FF",
+    "R": "#653924FF",
+    "S": "#63311EFF",
+    "T": "#543728FF",
+    "U": "#532F20FF",
+    "V": "#4E2B1DFF",
+    "W": "#433F44FF",
+    "X": "#433F24FF",
+    "Y": "#3B3840FF",
+    "Z": "#3C3728FF",
+    "a": "#363332FF",
+    "b": "#3B2C26FF",
+    "c": "#2E2C30FF",
+    "d": "#4C2619FF",
+    "e": "#42251BFF",
+    "f": "#3E241BFF",
+    "g": "#3D2017FF",
+    "h": "#37211AFF",
+    "i": "#341E18FF",
+    "j": "#321B15FF",
+    "k": "#29262AFF",
+    "l": "#262326FF",
+    "m": "#2C1B16FF",
+    "n": "#241E1CFF",
+    "o": "#2A1813FF",
+    "p": "#251714FF",
+    "q": "#241411FF",
+    "r": "#1E1A19FF",
+    "s": "#1C1512FF",
+    "t": "#1C1311FF",
+    "u": "#1D1210FF",
+    "v": "#181110FF",
+    "w": "#1A100EFF",
+    "x": "#180F0FFF",
+    "y": "#160F0FFF",
+    "z": "#180E0DFF",
+    "0": "#160D0DFF",
+    "1": "#150D0DFF",
+    "2": "#120D0DFF",
+    "3": "#100A0BFF",
+    "4": "#E0D2BDFF",
+    "5": "#F8EBDAFF"
+  },
+  "frames": [
+    {
+      "file": "Personagem_03_Frente_Passo_01.png",
+      "phase": "contato_D",
+      "matrix": "passo_01.json",
+      "sha256_rgba": "f8a1c0c7cbb18b6dbb3aca28001c1368f9c5b415099fed3ccbdcfc8e26f70efb"
+    },
+    {
+      "file": "Personagem_03_Frente_Passo_02.png",
+      "phase": "aceitacao_D",
+      "matrix": "passo_02.json",
+      "sha256_rgba": "eda1af44894d5a339a754b6df0661ba06cc97d9d52b93f2b8e27519ef262829c"
+    },
+    {
+      "file": "Personagem_03_Frente_Passo_03.png",
+      "phase": "passagem_E",
+      "matrix": "passo_03.json",
+      "sha256_rgba": "2b6cd3c122548dd827b52544cfcd1a31bc65ad2fea9e9e6e0a24e1a49623d0a0"
+    },
+    {
+      "file": "Personagem_03_Frente_Passo_04.png",
+      "phase": "impulso_D",
+      "matrix": "passo_04.json",
+      "sha256_rgba": "7baef745ceb84642e306b10b99e560e310e24f87cea5a1d969547dcc504bfb6e"
+    },
+    {
+      "file": "Personagem_03_Frente_Passo_05.png",
+      "phase": "contato_E",
+      "matrix": "passo_05.json",
+      "sha256_rgba": "c62bbebea8c79573df84d9fbb79ccfaf2e2c0675876ebeb1d591051ba35a41a2"
+    },
+    {
+      "file": "Personagem_03_Frente_Passo_06.png",
+      "phase": "aceitacao_E",
+      "matrix": "passo_06.json",
+      "sha256_rgba": "50ca6de840410316e13a58b396c1212365eb2fd8a37e2d2a38b9e12aa578e791"
+    },
+    {
+      "file": "Personagem_03_Frente_Passo_07.png",
+      "phase": "passagem_D",
+      "matrix": "passo_07.json",
+      "sha256_rgba": "286d76f2dd58ebe5a7cca86c5a5aba39cfea7dd69fa94dfb8eacab0b46d87473"
+    },
+    {
+      "file": "Personagem_03_Frente_Passo_08.png",
+      "phase": "impulso_E",
+      "matrix": "passo_08.json",
+      "sha256_rgba": "4ade4c186f5af6d0854a969d561f86388c213985851c88c59825fa8978dfa89a"
+    }
+  ]
+}
