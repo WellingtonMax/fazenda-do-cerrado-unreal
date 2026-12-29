@@ -3,10 +3,11 @@ Foot placements exist in sagittal world coordinates; knees use fixed-length two-
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-import math, json, hashlib, zlib
+import math, json, hashlib, zlib, sys
 from struct import pack, unpack_from
 R=Path(__file__).resolve().parents[1]
-O=R/'ArtSource/personagem/estudos_caminhada_v3'
+HANDS_ORIGINAL='--maos-originais' in sys.argv
+O=R/('ArtSource/personagem/estudos_caminhada_v3b' if HANDS_ORIGINAL else 'ArtSource/personagem/estudos_caminhada_v3')
 O.mkdir(exist_ok=True)
 SRC=R/'ArtSource/personagem/v3/sprites/sul.png'
 original=Image.open(SRC).convert('RGBA')
@@ -198,6 +199,26 @@ def draw_arm(dr,j,i,shift):
     dr.line((round(hand[0]-sign),round(hand[1]),round(hand[0]-sign),round(hand[1]+1)),fill=skindark)
     dr.point(roundp((hand[0]+sign,hand[1]-1)),fill=skinlight)
     dr.point(roundp((hand[0]+sign,hand[1])),fill=skinmid)
+def draw_arm_original(dr,j,i,shift):
+    # The approved static fist is an exact pixel cluster, not an ellipse
+    # or an independently redesigned silhouette. Preserve its knuckles
+    # and thumb; the forearm only changes projected length.
+    left=j==0
+    xmin,xmax=(13,21) if left else (41,49)
+    phase=(i+4*j)%8
+    off=[-2,-1,0,1,2,1,0,-1][phase]
+    # Between the fixed sleeve edge and the hand, map the 6 native rows
+    # as a coherent foreshortened forearm. Copy original colors exactly.
+    length=6+off
+    for y in range(50,50+length):
+        sy=50+min(5,round((y-50)*5/max(1,length-1)))
+        for x in range(xmin,xmax+1):
+            px=original.getpixel((x,sy))
+            if px[3]:dr.point((x,y+shift),fill=px)
+    for sy in range(56,65):
+        for x in range(xmin,xmax+1):
+            px=original.getpixel((x,sy))
+            if px[3]:dr.point((x,sy+shift+off),fill=px)
 def art(i,legs):
     shift=round((35.2-hip_z[i])*VERT)
     # Editable layers remain anatomically meaningful; closer limb is put on top.
@@ -213,7 +234,7 @@ def art(i,legs):
             p=original.getpixel((x,y))
             if p[3] and (22<=x<=40 or y<59):pelvis.putpixel((x,y+shift),p)
     for j,name in enumerate(['Braco esquerdo (tela)','Braco direito (tela)']):
-        draw_arm(ImageDraw.Draw(layer(name)),j,i,shift)
+        (draw_arm_original if HANDS_ORIGINAL else draw_arm)(ImageDraw.Draw(layer(name)),j,i,shift)
     core=layer('Cabeca e tronco originais')
     for y in range(6,57):
         for x in range(W):
@@ -237,7 +258,7 @@ for i,p in enumerate(poses):
     im.save(O/f'Frente_{i+1:02}.png')
     assert im.getbbox()[0]>=0 and im.getbbox()[3]<H
     (O/f'Frente_{i+1:02}.json').write_text(json.dumps({'width':W,'height':H,'pivot':[32,90],'sha256_rgba':hashlib.sha256(im.tobytes()).hexdigest(),'pixels':[[list(im.getpixel((x,y))) for x in range(W)] for y in range(H)]},separators=(',',':')))
-sheet(frames,O/'02_Caminhada_V3.png','Fazenda do Cerrado • V3 — candidato')
-save_aseprite(O/'Caminhada_Frente_V3.aseprite',frames,100,layers=editable)
-frames[0].resize((W*4,H*4),Image.Resampling.NEAREST).save(O/'02_Caminhada_V3.gif',save_all=True,append_images=[im.resize((W*4,H*4),Image.Resampling.NEAREST) for im in frames[1:]],duration=100,loop=0,disposal=2)
+sheet(frames,O/('02_Caminhada_V3b.png' if HANDS_ORIGINAL else '02_Caminhada_V3.png'),'Fazenda do Cerrado • V3b — punhos originais' if HANDS_ORIGINAL else 'Fazenda do Cerrado • V3 — candidato')
+save_aseprite(O/('Caminhada_Frente_V3b.aseprite' if HANDS_ORIGINAL else 'Caminhada_Frente_V3.aseprite'),frames,100,layers=editable)
+frames[0].resize((W*4,H*4),Image.Resampling.NEAREST).save(O/('02_Caminhada_V3b.gif' if HANDS_ORIGINAL else '02_Caminhada_V3.gif'),save_all=True,append_images=[im.resize((W*4,H*4),Image.Resampling.NEAREST) for im in frames[1:]],duration=100,loop=0,disposal=2)
 print('Eight poses verified; native artwork and Aseprite cels checked.')
