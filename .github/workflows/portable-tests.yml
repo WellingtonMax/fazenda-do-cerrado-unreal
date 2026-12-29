@@ -14,10 +14,11 @@ jobs:
       - run: bash Tools/verify.sh
       - run: python Tools/build_web.py
       - run: node Tests/web_model_test.js && node Tests/web_runtime_test.js
+      - run: cp ../Fazenda_do_Cerrado_Teste.html "$RUNNER_TEMP/Fazenda_do_Cerrado_Teste.html"
       - uses: actions/upload-artifact@v4
         with:
           name: html-preview-${{ github.sha }}
-          path: ../Fazenda_do_Cerrado_Teste.html
+          path: ${{ runner.temp }}/Fazenda_do_Cerrado_Teste.html
           if-no-files-found: error
   publish-web:
     needs: rules-and-assets
