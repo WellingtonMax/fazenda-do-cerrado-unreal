@@ -34,7 +34,7 @@ Pré-requisitos: Unreal Engine 5.5 instalado, Visual Studio com desenvolvimento 
 | V / B | Vender colheita / comprar semente |
 | F5 / F9 | Salvar / carregar |
 
-O mapa exterior tem 26 × 18 células de 64 px. A casa tem interior de 12 × 8 células, mobília e porta em quatro estados. A enxada prepara a terra; sementes são consumidas; plantas precisam de dois dias regados; a foice colhe ou remove mato; machado e picareta removem recursos. Cada dia dura 20 minutos de jogo real. O inventário e o progresso são persistidos, sem repetir golpes ao carregar.
+O mapa exterior tem 36 × 34 células de 64 px, com um terreno quadrado de 23 × 23 (529 células cultiváveis, 8,14 vezes as 65 anteriores). A casa tem interior de 12 × 8 células, mobília e porta em quatro estados. A enxada pode ser aplicada repetidamente no solo sem plantas, inclusive já cavado e molhado; as culturas plantadas são protegidas; sementes são consumidas; plantas precisam de dois dias regados; a foice colhe ou remove mato; machado e picareta removem recursos. Cada dia dura 20 minutos de jogo real. O inventário e o progresso são persistidos, sem repetir golpes ao carregar. Partidas V1 são migradas para a área ampliada, preservando inventário, culturas e recursos removidos; os três tiles cultiváveis da antiga borda norte, se utilizados, são transferidos para a borda sul.
 
 ## Arquitetura e arte
 

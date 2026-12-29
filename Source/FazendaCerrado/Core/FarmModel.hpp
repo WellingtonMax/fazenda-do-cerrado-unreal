@@ -10,7 +10,10 @@
 // Pure C++ domain model: no Engine, UI or I/O dependencies.
 // All positions are logical pixels, +X east and +Y south.
 namespace cerrado {
-constexpr int Tile=64, Width=26, Height=18, RoomW=12, RoomH=8;
+constexpr int Tile=64, Width=36, Height=34, RoomW=12, RoomH=8;
+constexpr int LegacyWidth=26, LegacyHeight=18;
+// Exactly 23×23 freely cultivable cells, plus a transition border.
+constexpr int FieldLeft=7, FieldTop=7, FieldSize=23;
 constexpr double DaySeconds=1200.0;
 struct Cell { int x=0,y=0; bool operator==(const Cell& b) const {return x==b.x&&y==b.y;} };
 struct Vec { double x=0,y=0; };
@@ -26,7 +29,8 @@ struct Rect {double l,t,r,b; bool has(Vec p,double rad=0)const {return p.x>=l-ra
 constexpr Rect House{282,54,714,412};
 constexpr Vec OutsideDoor{500,430}, InsideDoor{384,443};
 constexpr std::array<Rect,5> Furniture={{{75,85,203,178},{492,70,684,147},{278,76,467,144},{100,287,213,370},{505,235,635,326}}};
-constexpr std::array<std::pair<Cell,Resource>,8> StartingResources={{{{3,8},Resource::Tree},{{4,13},Resource::Tree},{{21,6},Resource::Tree},{{21,10},Resource::Rock},{{17,14},Resource::Rock},{{8,14},Resource::Weed},{{5,10},Resource::Weed},{{20,13},Resource::Weed}}};
+constexpr std::array<std::pair<Cell,Resource>,8> LegacyResources={{{{3,8},Resource::Tree},{{4,13},Resource::Tree},{{21,6},Resource::Tree},{{21,10},Resource::Rock},{{17,14},Resource::Rock},{{8,14},Resource::Weed},{{5,10},Resource::Weed},{{20,13},Resource::Weed}}};
+constexpr std::array<std::pair<Cell,Resource>,8> StartingResources={{{{3,8},Resource::Tree},{{4,13},Resource::Tree},{{21,6},Resource::Tree},{{31,10},Resource::Rock},{{31,22},Resource::Rock},{{8,31},Resource::Weed},{{5,10},Resource::Weed},{{32,13},Resource::Weed}}};
 struct Farm {
   std::array<Ground,Width*Height> ground{};
   Vec feet{800,480}; int facing=0,day=1;
@@ -49,9 +53,10 @@ struct Farm {
     for(int y=0;y<Height;y++)for(int x=0;x<Width;x++){
       Ground g; for(int i=0;i<4;i++){
         double px=x+corners[i].x,py=y+corners[i].y;
-        double d=std::hypot((px-13)/6.5,(py-10)/4.3)+std::sin(px*1.7+py)*.08;
-        if(d<1)g.soil|=1<<i;
-        else if(d>1.7 && !(std::abs(py-7)<1.6&&px<13) && !(px>=4&&px<=11&&py<7))g.grass|=1<<i;
+        double dx=std::max({double(FieldLeft)-px,px-(FieldLeft+FieldSize),0.0});
+        double dy=std::max({double(FieldTop)-py,py-(FieldTop+FieldSize),0.0});
+        if(dx==0&&dy==0)g.soil|=1<<i;
+        else if(std::hypot(dx,dy)>2.0 && !(std::abs(py-7)<1.6&&px<13) && !(px>=4&&px<=11&&py<7))g.grass|=1<<i;
       }
       g.variant=uint8_t((uint32_t(x)*73856093u ^ uint32_t(y)*19349663u)%6);
       g.cultivated=g.soil==15; ground[y*Width+x]=g;
@@ -96,7 +101,9 @@ struct Farm {
       return g->planted&&g->growth>=2?Result::Harvested:Result::Invalid;
     }
     if(!g->cultivated||g->resource!=Resource::None)return Result::Invalid;
-    if(tool==Tool::Hoe)return !g->tilled&&!g->planted?Result::Tilled:Result::Invalid;
+    // Repeat the hoe swing on prepared ground. Planted crops are protected;
+    // repeated hoe use never resets watering, consumes seeds or advances growth.
+    if(tool==Tool::Hoe)return !g->planted?Result::Tilled:Result::Invalid;
     if(tool==Tool::Water)return !g->wet?Result::Watered:Result::Invalid;
     if(tool==Tool::Seed)return !g->tilled||g->planted?Result::Invalid:inv.seeds?Result::Planted:Result::OutOfSeeds;
     return Result::Invalid;

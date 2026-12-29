@@ -14,6 +14,12 @@ jobs:
       - run: bash Tools/verify.sh
       - run: python Tools/build_web.py --check
       - run: node Tests/web_model_test.js && node Tests/web_runtime_test.js
+      - name: Install Chromium for real preview checks
+        run: |
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Verify repeat hoe, movement, door and saves in Chromium
+        run: python Tests/web_smoke.py
       - run: cp Fazenda_do_Cerrado_Teste.html "$RUNNER_TEMP/Fazenda_do_Cerrado_Teste.html"
       - uses: actions/upload-artifact@v4
         with:

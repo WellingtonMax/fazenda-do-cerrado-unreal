@@ -9,6 +9,13 @@ with sync_playwright() as pw:
     page.goto((root/'Fazenda_do_Cerrado_Teste.html').as_uri())
     page.wait_for_function("document.querySelector('#loading').classList.contains('hidden')")
     page.screenshot(path=str(root/'Tests/build/web_desktop.png'))
+    assert page.evaluate('farm.ground.filter(g=>g.cultivated).length')==529
+    page.evaluate('farm.feet=center(12,12);farm.facing=0')
+    page.keyboard.press('1');page.keyboard.press(' ')
+    page.wait_for_function('farm.at(12,13).tilled && !farm.swing')
+    page.keyboard.press(' ')
+    page.wait_for_function('farm.swing && farm.swing.tool===0')
+    page.wait_for_function('!farm.swing && farm.at(12,13).tilled')
     p=page.evaluate('farm.feet.x')
     page.keyboard.down('d');page.wait_for_timeout(700);page.keyboard.up('d')
     assert page.evaluate('farm.feet.x')>p+50

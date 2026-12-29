@@ -14,7 +14,12 @@ int main(){
     for(int y=0;y<Height;y++)for(int x=0;x<Width;x++){
         const Cell c{x,y};auto t=f.tile(c);assert(t.set<=2&&t.index>=0&&t.index<48);variants.insert(f.at(c)->variant);
     }
-    assert(variants.size()==6);size_t arable=0;for(auto g:f.ground)arable+=g.cultivated;assert(arable>60);
+    assert(variants.size()==6);size_t arable=0;for(auto g:f.ground)arable+=g.cultivated;assert(arable==529);
+    for(int y=0;y<Height;y++)for(int x=0;x<Width;x++){
+        bool field=x>=FieldLeft&&x<FieldLeft+FieldSize&&y>=FieldTop&&y<FieldTop+FieldSize;
+        assert(f.at({x,y})->cultivated==field);
+        if(field)assert(f.passable(Farm::center({x,y}))&&f.at({x,y})->resource==Resource::None);
+    }
     std::cout<<"Map: "<<Width*Height<<" cells, "<<arable<<" tillable, six variations\n";
     const Vec start{800,480};for(int d=0;d<8;d++){
         f.feet=start;f.move(Dirs[d].x,Dirs[d].y,.05);assert(f.facing==d);assert(std::abs(Farm::dist(f.feet,start)-8.75)<.001);
@@ -28,10 +33,13 @@ int main(){
     // Save/reload before contact: no ghost action.
     Farm pre=reload(f);assert(!pre.swing.active);Run(pre,1.0);assert(!pre.at(c)->tilled);
     Run(f,.1);assert(f.at(c)->tilled);assert(f.swing.applied);Finish(f);
-    assert(!f.use());
+    assert(f.use());Finish(f);assert(f.at(c)->tilled&&f.inv.seeds==24);
+    f.selected=Tool::Water;assert(f.use());Finish(f);
+    f.selected=Tool::Hoe;assert(f.use());Finish(f);assert(f.at(c)->wet);
+    f.advanceDay(); // reset moisture before the ordinary planting cycle
     f.selected=Tool::Seed;assert(f.use());Run(f,.55);assert(f.at(c)->planted&&f.inv.seeds==23);
     Farm post=reload(f);assert(!post.swing.active);Run(post,.9);assert(post.inv.seeds==23&&post.at(c)->planted);
-    Finish(f);assert(!f.use());f.selected=Tool::Water;assert(f.use());Finish(f);assert(f.at(c)->wet);
+    Finish(f);assert(!f.use());f.selected=Tool::Hoe;assert(!f.use());f.selected=Tool::Water;assert(f.use());Finish(f);assert(f.at(c)->wet);
     f.advanceDay();assert(f.at(c)->growth==1&&!f.at(c)->wet);
     f.advanceDay();assert(f.at(c)->growth==1);
     assert(f.use());Finish(f);f.advanceDay();assert(f.at(c)->growth==2);
@@ -51,6 +59,23 @@ int main(){
     f.clock=DaySeconds-.02;int day=f.day;Run(f,.05);assert(f.day==day+1&&f.clock<1);
     auto bytes=Encode(f);Farm dest;assert(Decode(bytes.data(),bytes.size(),dest));assert(Encode(dest)==bytes);
     assert(!Decode(bytes.data(),bytes.size()-1,dest));bytes[4]=99;assert(!Decode(bytes.data(),bytes.size(),dest));
-    std::cout<<"Clock and V1 persistence: round trip, malformed rejection, no replay\n";
+    std::cout<<"Clock and V2 persistence: round trip, malformed rejection, no replay\n";
+    // Build a real V1-format fixture with a planted northern-edge cell and
+    // harvested rock, preserving inventory and transferring crops on upgrade.
+    auto old=Encode(Farm{});old.resize(old.size()-Width*Height*3);
+    old[4]=1;
+    for(int y=0;y<LegacyHeight;y++)for(int x=0;x<LegacyWidth;x++){
+        uint8_t flags=0,growth=0,resource=0;
+        if(x==10&&y==6){flags=7;growth=1;}
+        if(x==13&&y==9){flags=1;}
+        for(auto entry:LegacyResources)if(entry.first==Cell{x,y}&&!(x==21&&y==10))resource=uint8_t(entry.second);
+        old.insert(old.end(),{flags,growth,resource});
+    }
+    Farm migrated;assert(Decode(old.data(),old.size(),migrated));
+    assert(migrated.at({10,29})->planted&&migrated.at({10,29})->wet&&migrated.at({10,29})->growth==1);
+    assert(migrated.at({13,9})->tilled&&migrated.at({31,10})->resource==Resource::None);
+    assert(migrated.at({31,22})->resource==Resource::Rock&&migrated.at({21,10})->cultivated);
+    assert(reload(migrated).at({10,29})->planted);
+    std::cout<<"V1 save migrated: previous crop, moisture and removed resources preserved\n";
     std::cout<<"PASS\n";
 }

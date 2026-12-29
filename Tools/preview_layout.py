@@ -7,10 +7,11 @@ def load(n):return Image.open(A/(n+'.png')).convert('RGBA')
 def place(im,n,x,y,pivot=None):
     p=load(n);px,py=pivot or (p.width//2,p.height-4);im.alpha_composite(p,(int(x-px),int(y-py)))
 atlas=[load(s) for s in ['Terrain','GrassEdge','SoilEdge']]
-out=Image.new('RGBA',(1664,1152))
+layout=[tuple(map(int,line.split())) for line in (R/'Tests/build/layout.txt').read_text().splitlines()]
+out=Image.new('RGBA',((max(row[0] for row in layout)+1)*64,(max(row[1] for row in layout)+1)*64))
 resources=[]
-for line in (R/'Tests/build/layout.txt').read_text().splitlines():
-    x,y,s,i,r=map(int,line.split());a=atlas[s];w=a.width//64;u=i%w*64;v=i//w*64
+for x,y,s,i,r in layout:
+    a=atlas[s];w=a.width//64;u=i%w*64;v=i//w*64
     out.alpha_composite(a.crop((u,v,u+64,v+64)),(x*64,y*64))
     if r:resources.append((x*64+32,y*64+32,['','Tree','Rock','Weed'][r]))
 props=resources+[(500,416,'House'),(797,490,'Idle_0')]
