@@ -1,8 +1,10 @@
 # Fazenda do Cerrado · Unreal Engine
 
-Protótipo de produção 2D top-down de uma fazenda brasileira, em **Unreal Engine 5.5, C++ e Paper2D**. Projeto independente da versão Godot e de Roça de Dentro. A direção artística é rural brasileira/neocolonial, com sprites de pixel art editáveis no Aseprite.
+Protótipo de produção 2D top-down de uma fazenda brasileira, em **Unreal Engine 5.9, C++ e Paper2D**. Projeto independente da versão Godot e de Roça de Dentro. A direção artística é rural brasileira/neocolonial, com sprites de pixel art editáveis no Aseprite.
 
 ![Prévia de composição com os assets reais (não é captura do Unreal)](Docs/Previa_integracao.png)
+
+A migração para 5.9 preserva a base 5.5 no [commit anterior](https://github.com/WellingtonMax/fazenda-do-cerrado-unreal/tree/5976de931d2600b1873c88fb4a5a549590111d64). Veja [o plano de migração](Docs/MIGRACAO_UE59.md). A configuração foi atualizada; ainda não foi compilada no motor.
 
 ## Testar agora no navegador
 
@@ -10,12 +12,12 @@ Protótipo de produção 2D top-down de uma fazenda brasileira, em **Unreal Engi
 
 ## Abrir no Windows
 
-Pré-requisitos: Unreal Engine 5.5 instalado, Visual Studio com desenvolvimento de jogos em C++ e SDK Windows. Não há dependência de marketplace ou plugin pago.
+Pré-requisitos: Unreal Engine 5.9.x instalado, Visual Studio 2026 (recomendado pela Epic) ou Visual Studio 2022 17.14+, com desenvolvimento de jogos em C++, MSVC e Windows SDK 10.0.22621.0 ou superior (preferencialmente 10.0.26100.0). Não há dependência de marketplace ou plugin pago.
 
 1. Clone ou extraia o repositório.
 2. No PowerShell, na raiz, execute (ajuste a localização do motor):
    ```powershell
-   powershell -ExecutionPolicy Bypass -File .\Tools\Setup.ps1 -EngineRoot "C:\Program Files\Epic Games\UE_5.5" -Open
+   powershell -ExecutionPolicy Bypass -File .\Tools\Setup.ps1 -EngineRoot "C:\Program Files\Epic Games\UE_5.9" -Open
    ```
 3. O script compila o alvo Editor, executa a importação Paper2D de 99 entradas e gera `/Game/Maps/Fazenda`. Depois abre o editor. Pressione Play no mapa Fazenda.
 4. Para recompilar/reimportar, repita o script. No Linux com a engine compilada, use `bash Tools/setup.sh /caminho/UnrealEngine`.
@@ -63,13 +65,13 @@ Uma versão de teste baseada em Canvas e JavaScript espelha a lógica C++ e usa 
 
 ### Build distribuível (.exe Win64)
 
-Em um Windows com Unreal Engine 5.5 e Visual Studio C++/Windows SDK:
+Em um Windows com Unreal Engine 5.9 e Visual Studio C++/Windows SDK:
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\Tools\Package-Windows.ps1 -EngineRoot "C:\Program Files\Epic Games\UE_5.5" -SmokeTest
+powershell -ExecutionPolicy Bypass -File .\Tools\Package-Windows.ps1 -EngineRoot "C:\Program Files\Epic Games\UE_5.9" -SmokeTest
 ```
 O script compila o editor, importa os assets e mapa, executa o BuildCookRun e cria um ZIP da distribuição em `Packages` com SHA-256. Extraia todo o ZIP e execute `FazendaCerrado.exe`; não copie só o .exe. **Nenhum build Win64 foi validado ainda.** O teste opcional verifica que o processo permanece aberto por 12 s; não substitui QA jogável.
 
-O workflow Unreal Engine Windows package fica pronto para um runner Windows com rótulo `unreal-5.5` e `UE_ENGINE_ROOT`, após ativar explicitamente a variável de repositório `UE_WINDOWS_RUNNER_READY=true`. A prévia web é reconstruída a cada atualização testada da main e publicada em [Prévia HTML atual](https://github.com/WellingtonMax/fazenda-do-cerrado-unreal/releases/tag/teste-atual) quando o workflow concluir. O espelhamento de mudanças exclusivamente Unreal para o HTML permanece manual.
+O workflow Unreal Engine Windows package fica pronto para um runner Windows com rótulo `unreal-5.9` e `UE_ENGINE_ROOT`, após ativar explicitamente a variável de repositório `UE_WINDOWS_RUNNER_READY=true`. A prévia web é reconstruída a cada atualização testada da main e publicada em [Prévia HTML atual](https://github.com/WellingtonMax/fazenda-do-cerrado-unreal/releases/tag/teste-atual) quando o workflow concluir. O espelhamento de mudanças exclusivamente Unreal para o HTML permanece manual.
 
 ## Design e referência de mecânicas
 

@@ -5,11 +5,11 @@ on:
     branches: [main]
 jobs:
   win64:
-    # Requires a Windows self-hosted runner with UE5.5 and MSVC/Windows SDK.
+    # Requires a Windows self-hosted runner with UE5.9 and MSVC/Windows SDK.
     # Registration and this variable must be configured deliberately; no hosted
     # runner is assumed to have a licensed Unreal installation.
     if: vars.UE_WINDOWS_RUNNER_READY == 'true'
-    runs-on: [self-hosted, Windows, X64, unreal-5.5]
+    runs-on: [self-hosted, Windows, X64, unreal-5.9]
     permissions:
       contents: read
     concurrency:

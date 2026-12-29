@@ -7,9 +7,11 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-if (!$EngineRoot) { $EngineRoot = "C:\Program Files\Epic Games\UE_5.5" }
+if (!$EngineRoot) { $EngineRoot = "C:\Program Files\Epic Games\UE_5.9" }
 if (!$OutputRoot) { $OutputRoot = Join-Path $Root "Packages" }
 $Project = Join-Path $Root "FazendaCerrado.uproject"
+. (Join-Path $PSScriptRoot "EngineVersion.ps1")
+Assert-CerradoEngineVersion -EngineRoot $EngineRoot -Project $Project
 $Uat = Join-Path $EngineRoot "Engine\Build\BatchFiles\RunUAT.bat"
 $Build = Join-Path $EngineRoot "Engine\Build\BatchFiles\Build.bat"
 $Editor = Join-Path $EngineRoot "Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
