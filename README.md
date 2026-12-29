@@ -70,3 +70,7 @@ powershell -ExecutionPolicy Bypass -File .\Tools\Package-Windows.ps1 -EngineRoot
 O script compila o editor, importa os assets e mapa, executa o BuildCookRun e cria um ZIP da distribuição em `Packages` com SHA-256. Extraia todo o ZIP e execute `FazendaCerrado.exe`; não copie só o .exe. **Nenhum build Win64 foi validado ainda.** O teste opcional verifica que o processo permanece aberto por 12 s; não substitui QA jogável.
 
 O workflow Unreal Engine Windows package fica pronto para um runner Windows com rótulo `unreal-5.5` e `UE_ENGINE_ROOT`, após ativar explicitamente a variável de repositório `UE_WINDOWS_RUNNER_READY=true`. A prévia web é reconstruída a cada atualização testada da main e publicada em [Prévia HTML atual](https://github.com/WellingtonMax/fazenda-do-cerrado-unreal/releases/tag/teste-atual) quando o workflow concluir. O espelhamento de mudanças exclusivamente Unreal para o HTML permanece manual.
+
+## Design e referência de mecânicas
+
+- [Documento de referência de Stardew Valley e especificação original do Cerrado](Docs/Referencia_Mecanicas_Stardew_Valley.md): sequência de ações, agricultura, calendário, economia, relações, progressão e roteiro de produção.
