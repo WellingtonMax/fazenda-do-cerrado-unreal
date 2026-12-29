@@ -1,0 +1,1308 @@
+[
+  {
+    "name": "Terrain",
+    "file": "Terrain.png",
+    "kind": "tileset",
+    "size": [
+      512,
+      384
+    ],
+    "pivot": [
+      256,
+      192
+    ],
+    "sha256": "52653feb6feeff0035ad09d4d36a369180f3df03c6c0dbf718f7955cdab68005"
+  },
+  {
+    "name": "GrassEdge",
+    "file": "GrassEdge.png",
+    "kind": "tileset",
+    "size": [
+      256,
+      768
+    ],
+    "pivot": [
+      128,
+      384
+    ],
+    "sha256": "dcea980a0307f65391abeef78d6c440052ac5825c44e64e66f32966683a8bee2"
+  },
+  {
+    "name": "SoilEdge",
+    "file": "SoilEdge.png",
+    "kind": "tileset",
+    "size": [
+      256,
+      768
+    ],
+    "pivot": [
+      128,
+      384
+    ],
+    "sha256": "cd783fe064b39d964bdd0492422516fb88e550bc5913dbccdea71fe4c351b544"
+  },
+  {
+    "name": "Idle_0",
+    "file": "Idle_0.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "f2e008898783158482b0288848f17ffd55087f2439b246cf917c9aa6f7fc369c"
+  },
+  {
+    "name": "Walk_0_0",
+    "file": "Walk_0_0.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "5225ce4ffd93947cbd9e693964bb150d9196738053f26cccfa2e074f50bc9a5e"
+  },
+  {
+    "name": "Walk_0_1",
+    "file": "Walk_0_1.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "0f9d0d2fec75714d9a46316f5c37f1988c1e6b1dbe42cf67b84eea158b063d7c"
+  },
+  {
+    "name": "Walk_0_2",
+    "file": "Walk_0_2.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "e92cefc757295bcf39fe9c1021f9f3488febf4bedaebff0f84b8c1c3190b4bcb"
+  },
+  {
+    "name": "Walk_0_3",
+    "file": "Walk_0_3.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "0f9d0d2fec75714d9a46316f5c37f1988c1e6b1dbe42cf67b84eea158b063d7c"
+  },
+  {
+    "name": "Idle_1",
+    "file": "Idle_1.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "6db86f743723219becb50c491bc29ca9b07700361589b7705dba31da8b0b240b"
+  },
+  {
+    "name": "Walk_1_0",
+    "file": "Walk_1_0.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "ba87f8d48d2b2b8b25411d898d11844f809c3c32e0611fca49debca419503797"
+  },
+  {
+    "name": "Walk_1_1",
+    "file": "Walk_1_1.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "a49e45adf3e5408c5d4e8a4886af740d8de9fddec04567b00e23c2b6c64dd835"
+  },
+  {
+    "name": "Walk_1_2",
+    "file": "Walk_1_2.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "2406110e8315073c67398914023094e4fe191772f0e792d0aa08c0e14dcf631a"
+  },
+  {
+    "name": "Walk_1_3",
+    "file": "Walk_1_3.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "a49e45adf3e5408c5d4e8a4886af740d8de9fddec04567b00e23c2b6c64dd835"
+  },
+  {
+    "name": "Idle_2",
+    "file": "Idle_2.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "5ef7ab744a90d308e6b7ab3d766037174e0d44d71caa3d59d142c49b802fe566"
+  },
+  {
+    "name": "Walk_2_0",
+    "file": "Walk_2_0.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "d7ff0e2f8aa94661beaf6d0deb9eb0ac1fff278943ff2e91a2ddfa60d7c2b43e"
+  },
+  {
+    "name": "Walk_2_1",
+    "file": "Walk_2_1.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "c161a2494b9a8f94dee429bd0561079c96b62b5e825d96565353af413feb7bbc"
+  },
+  {
+    "name": "Walk_2_2",
+    "file": "Walk_2_2.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "36e81c5c5122b020fa6cd9d8471b2cd81b8dbb5c05bd7b4aeb4ee74aaacc903f"
+  },
+  {
+    "name": "Walk_2_3",
+    "file": "Walk_2_3.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "b262194bbe7b1c6fc14d64fa2d5dcdd0a771309cb97f0cf0ceda1bf840a9f8c6"
+  },
+  {
+    "name": "Idle_3",
+    "file": "Idle_3.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "31e68883f930425d4065a0ed019afd83c381c0fa9b817a9676a7e460dcb54e61"
+  },
+  {
+    "name": "Walk_3_0",
+    "file": "Walk_3_0.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "fd86cbe692b6c5c56fabd78bc5173ce086ef74c212c7dd5f394babbad4c090c2"
+  },
+  {
+    "name": "Walk_3_1",
+    "file": "Walk_3_1.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "7c5179f95ae6d492b07589270a6b2e8fa41545e0173bf9149fa4a3be43250c4b"
+  },
+  {
+    "name": "Walk_3_2",
+    "file": "Walk_3_2.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "dd363489d50c4191ae44ff0a21c0efb437dc548fc09b6347e7c8adc30a40c6c8"
+  },
+  {
+    "name": "Walk_3_3",
+    "file": "Walk_3_3.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "7c5179f95ae6d492b07589270a6b2e8fa41545e0173bf9149fa4a3be43250c4b"
+  },
+  {
+    "name": "Idle_4",
+    "file": "Idle_4.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "e4ff702968f615b167eb8b559aaf1851151fe4eb35479d3cc198c97cf3ab22af"
+  },
+  {
+    "name": "Walk_4_0",
+    "file": "Walk_4_0.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "8a00d19242ac983b35d07dacd3414b341700de37f89ead2de3b54d849a54cff8"
+  },
+  {
+    "name": "Walk_4_1",
+    "file": "Walk_4_1.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "8a452b20017fed22e96b8793ee1ebeb4afe69b8ed77b39704ba95e089cfa47c2"
+  },
+  {
+    "name": "Walk_4_2",
+    "file": "Walk_4_2.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "988eb89fbc5a7a190c4b2eee99c8e47220979bce7ea0fbfc1906083e27459ed6"
+  },
+  {
+    "name": "Walk_4_3",
+    "file": "Walk_4_3.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "8a452b20017fed22e96b8793ee1ebeb4afe69b8ed77b39704ba95e089cfa47c2"
+  },
+  {
+    "name": "Idle_5",
+    "file": "Idle_5.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "2cac6e207929da7db22c3d321c13bf3e421eb74f40cf6581284e85675c959819"
+  },
+  {
+    "name": "Walk_5_0",
+    "file": "Walk_5_0.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "e6b9a62ec68aee24e4033f30043b3b9ee34d047fe76178f49e87fdbf191a6f1e"
+  },
+  {
+    "name": "Walk_5_1",
+    "file": "Walk_5_1.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "e2b58018dcee932512f165e1f5ef3dbff479ca884a2ccba26aa72f5cce3c42fa"
+  },
+  {
+    "name": "Walk_5_2",
+    "file": "Walk_5_2.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "27bf965424994a19fa8f59720baf74cf78535b58821c4ee48005ae3d2b7cba52"
+  },
+  {
+    "name": "Walk_5_3",
+    "file": "Walk_5_3.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "e2b58018dcee932512f165e1f5ef3dbff479ca884a2ccba26aa72f5cce3c42fa"
+  },
+  {
+    "name": "Idle_6",
+    "file": "Idle_6.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "7afbac5352370096e2ee9360f67a5828f02d590baf8a8bf8355ab7ce942351be"
+  },
+  {
+    "name": "Walk_6_0",
+    "file": "Walk_6_0.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "6d375148e7ce700d1e9092623e3093f19de81d3d681d40817b54a97dbc4a81e8"
+  },
+  {
+    "name": "Walk_6_1",
+    "file": "Walk_6_1.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "6292b30b4d426949303448c260f6d553ddb1d02d8ec620e50ef9b39fdcec8407"
+  },
+  {
+    "name": "Walk_6_2",
+    "file": "Walk_6_2.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "ece1f924aad8da758577fae3bbfe3b73d8c850ee9990a671eb3bf6b9829cad40"
+  },
+  {
+    "name": "Walk_6_3",
+    "file": "Walk_6_3.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "75b6c662aa24c42042d7f1bcff599bae9257e36eee28c7fa8e0181aea642ace2"
+  },
+  {
+    "name": "Idle_7",
+    "file": "Idle_7.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "40ce36a6852d4467f115029f6c3917b509a0d8ae315f43fd46f75520c19dcce9"
+  },
+  {
+    "name": "Walk_7_0",
+    "file": "Walk_7_0.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "b92ac9de5104608049f2fbbcd076a57f91f8c08656c28a2e33073d323bfb6ce1"
+  },
+  {
+    "name": "Walk_7_1",
+    "file": "Walk_7_1.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "025794026dd3c6205541ae2cf9ecfa9dcffdffa9e4e7837143baf3b49cfb768b"
+  },
+  {
+    "name": "Walk_7_2",
+    "file": "Walk_7_2.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "f75109ca86a3e26dacdc6d2fb1bb4f28e116b36f44c8db05dcae213a1a489c0f"
+  },
+  {
+    "name": "Walk_7_3",
+    "file": "Walk_7_3.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      96
+    ],
+    "pivot": [
+      32,
+      90
+    ],
+    "sha256": "025794026dd3c6205541ae2cf9ecfa9dcffdffa9e4e7837143baf3b49cfb768b"
+  },
+  {
+    "name": "Shadow",
+    "file": "Shadow.png",
+    "kind": "sprite",
+    "size": [
+      48,
+      20
+    ],
+    "pivot": [
+      24,
+      10
+    ],
+    "sha256": "5f428f4845b36f3bfe132c3714a5b099b702117dcbf5006cd36f1a55c8aa309f"
+  },
+  {
+    "name": "House",
+    "file": "House.png",
+    "kind": "sprite",
+    "size": [
+      480,
+      384
+    ],
+    "pivot": [
+      240,
+      376
+    ],
+    "sha256": "338b1b644df3b7d24a8c9f26989a34bc1b59226ad8ee475364d053577e2aa592"
+  },
+  {
+    "name": "Door_0",
+    "file": "Door_0.png",
+    "kind": "sprite",
+    "size": [
+      46,
+      68
+    ],
+    "pivot": [
+      23,
+      34
+    ],
+    "sha256": "c0e6d1cfd278f9c373dcfb33332796b510e443edd06b231a40d872027d514ecd"
+  },
+  {
+    "name": "Door_1",
+    "file": "Door_1.png",
+    "kind": "sprite",
+    "size": [
+      46,
+      68
+    ],
+    "pivot": [
+      23,
+      34
+    ],
+    "sha256": "99d14665ccf14f81609ff93fb4ae2305ab0443890cb30b7d1e9d8abc101e36a4"
+  },
+  {
+    "name": "Door_2",
+    "file": "Door_2.png",
+    "kind": "sprite",
+    "size": [
+      46,
+      68
+    ],
+    "pivot": [
+      23,
+      34
+    ],
+    "sha256": "c67b18cd1abddca694b75c56ffd78ee8e99f4d124a5dfb1f0f0124206990fe2e"
+  },
+  {
+    "name": "Door_3",
+    "file": "Door_3.png",
+    "kind": "sprite",
+    "size": [
+      46,
+      68
+    ],
+    "pivot": [
+      23,
+      34
+    ],
+    "sha256": "6289d9a4ec7ece808c8aa06b3713fe9ebbb85c11888a06557041ed338cf4d859"
+  },
+  {
+    "name": "InteriorTiles",
+    "file": "InteriorTiles.png",
+    "kind": "tileset",
+    "size": [
+      256,
+      64
+    ],
+    "pivot": [
+      128,
+      32
+    ],
+    "sha256": "4ff8eec6eb09d649f7bc403c0e4cafbedf87e1a4e7fe98cdf046f8985f0156c6"
+  },
+  {
+    "name": "Bed",
+    "file": "Bed.png",
+    "kind": "sprite",
+    "size": [
+      128,
+      100
+    ],
+    "pivot": [
+      64,
+      96
+    ],
+    "sha256": "fd05a6d8f33c7be0c4cc59b4d93b497e6321b9da437bec033c1a05408711d1bb"
+  },
+  {
+    "name": "Table",
+    "file": "Table.png",
+    "kind": "sprite",
+    "size": [
+      110,
+      82
+    ],
+    "pivot": [
+      55,
+      78
+    ],
+    "sha256": "3b6368a8250c54b0ac09ed81b7898a8dd49df7b2c37850135bb86a8b22d6b85b"
+  },
+  {
+    "name": "Kitchen",
+    "file": "Kitchen.png",
+    "kind": "sprite",
+    "size": [
+      192,
+      82
+    ],
+    "pivot": [
+      96,
+      78
+    ],
+    "sha256": "c84b3f3347ac8929e429b36e2049013872637167abe9f6dd46c82c6275f37b05"
+  },
+  {
+    "name": "Chest",
+    "file": "Chest.png",
+    "kind": "sprite",
+    "size": [
+      104,
+      84
+    ],
+    "pivot": [
+      52,
+      80
+    ],
+    "sha256": "eac575c06c2e7708e5e64bb49b80dfa45aa58b21a8c4d19d17c56685f0f176cc"
+  },
+  {
+    "name": "Shelf",
+    "file": "Shelf.png",
+    "kind": "sprite",
+    "size": [
+      180,
+      76
+    ],
+    "pivot": [
+      90,
+      72
+    ],
+    "sha256": "0ad1cd24ac78bbfb17e5ce00f15b3fb00081be735496b69e3981467b4e156caa"
+  },
+  {
+    "name": "Tree",
+    "file": "Tree.png",
+    "kind": "sprite",
+    "size": [
+      128,
+      144
+    ],
+    "pivot": [
+      64,
+      140
+    ],
+    "sha256": "9864344249c926e46e7a59229ad61e34c309c4a28019e8e30d9a8594052e52f7"
+  },
+  {
+    "name": "Rock",
+    "file": "Rock.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      48
+    ],
+    "pivot": [
+      32,
+      44
+    ],
+    "sha256": "8770f2d2dbbc697e6c45598e5ed492de19389ba6608472aef25cef793a404763"
+  },
+  {
+    "name": "Weed",
+    "file": "Weed.png",
+    "kind": "sprite",
+    "size": [
+      52,
+      36
+    ],
+    "pivot": [
+      26,
+      32
+    ],
+    "sha256": "aee268f79c24a0e39c16e0cfd5c0b320f281036668157c3a15544d22aafc02ae"
+  },
+  {
+    "name": "Crop_1",
+    "file": "Crop_1.png",
+    "kind": "sprite",
+    "size": [
+      48,
+      52
+    ],
+    "pivot": [
+      24,
+      46
+    ],
+    "sha256": "2408609a0fb55ab8379a6990d190756f0d7f4330f8a7388eb5b7088b5a4f2b3f"
+  },
+  {
+    "name": "Crop_2",
+    "file": "Crop_2.png",
+    "kind": "sprite",
+    "size": [
+      48,
+      52
+    ],
+    "pivot": [
+      24,
+      46
+    ],
+    "sha256": "efafed8847b7e71e7fc2f2e16d3b62244354bc2a7106433d0a7162901e405b54"
+  },
+  {
+    "name": "Target",
+    "file": "Target.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "sha256": "9ba57da7ed4164d7a1f56838cf77f49965a94220f2a238e9b25d526b2006acb5"
+  },
+  {
+    "name": "Tool_Hoe",
+    "file": "Tool_Hoe.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "sha256": "fda546d5f909624035823d7a0e3f5141fcaa698d8a759dbdf70088fbec07d20d"
+  },
+  {
+    "name": "Tool_Axe",
+    "file": "Tool_Axe.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "sha256": "d6b2935b58edaee35455a575fd5c85bf2348bd408f546726922ce768a5d8772f"
+  },
+  {
+    "name": "Tool_Pickaxe",
+    "file": "Tool_Pickaxe.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "sha256": "dac901752f5aaf2132ca806acff44ee17362cf0627ce92a1519157855254904e"
+  },
+  {
+    "name": "Tool_Sickle",
+    "file": "Tool_Sickle.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "sha256": "bde1b11184d89d5cf6305325bca093f7fef393ee34eac6c92e60c91a24abcb55"
+  },
+  {
+    "name": "Tool_Water",
+    "file": "Tool_Water.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "sha256": "e56ec1f8c2eef28eda7124eecb9036ef3c19cc7348217b048372add03772880f"
+  },
+  {
+    "name": "Tool_Seed",
+    "file": "Tool_Seed.png",
+    "kind": "sprite",
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "sha256": "8172fd00e66bbf9ac2f0c480cac63a04d27a38353bce7162a803eca9b84885f7"
+  },
+  {
+    "name": "HoeSE_01",
+    "file": "HoeSE_01.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "e6b57b610159fefa047e4a04f49b8e29ec5dd94dbd4eb33e2ad017cb2498e03c"
+  },
+  {
+    "name": "HoeSE_02",
+    "file": "HoeSE_02.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "ded349066f2cc930d6336279cbeeecf79764bc825430028c3c0bd9034cdc6d93"
+  },
+  {
+    "name": "HoeSE_03",
+    "file": "HoeSE_03.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "0c9e1a635381587fef2ab8aecfcf090aaf51fdede833385350daa60cbd74b46a"
+  },
+  {
+    "name": "HoeSE_04",
+    "file": "HoeSE_04.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "adb6d9770aaee3931299a2aed2218803facc605fede04527efc2b84d171133ed"
+  },
+  {
+    "name": "HoeSE_05",
+    "file": "HoeSE_05.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "b13a1cef01f5a7898148e3cf2d5e58c957cf0b326c7dee26a2e1e3c19d034052"
+  },
+  {
+    "name": "HoeSE_06",
+    "file": "HoeSE_06.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "a541b992f6920660d3e1cdf22c10ab3979fe51c9ac649633161f25987dc67af2"
+  },
+  {
+    "name": "HoeSE_07",
+    "file": "HoeSE_07.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "f746e4e0bdbbd4feba4378caf40a27dbbd3f6944ecaf52731eaecac3031d19e5"
+  },
+  {
+    "name": "HoeSE_08",
+    "file": "HoeSE_08.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "ecd277bb44c022c1026375abb8ebe9caa6c0f9361c11c9d0d8dfee332864a69f"
+  },
+  {
+    "name": "HoeSE_09",
+    "file": "HoeSE_09.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "64e9f95831b6c1cbe375ed550c5f8cbd6aa01d07fabd3149e59be9790a7c6b85"
+  },
+  {
+    "name": "HoeSE_10",
+    "file": "HoeSE_10.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "17ee65630e06e61f6ad97314a935f8920930fa4aa28efc20752de354a38819c5"
+  },
+  {
+    "name": "HoeSE_11",
+    "file": "HoeSE_11.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "a36325d11dc07264026011a1ae9d6b81e51d9111c3a26f22db2938f560e5436e"
+  },
+  {
+    "name": "HoeSE_12",
+    "file": "HoeSE_12.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "3a998bd2693692be2dfa6dd9309eee1e6c8baa2195cd1249e1973504120c62ef"
+  },
+  {
+    "name": "HoeSE_13",
+    "file": "HoeSE_13.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "65ec0131c8ce7beade72b40329061b2da0e1addf38cf45df2cd7cb75af3d0c52"
+  },
+  {
+    "name": "HoeSE_14",
+    "file": "HoeSE_14.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "3d9ae50f3f2de7f6d8336d72393754dc104376734da2a5c6fbff06caefbaf11b"
+  },
+  {
+    "name": "HoeSE_15",
+    "file": "HoeSE_15.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "2149c881d3a7201fc67105fb5444a5a15a1b2b16f7d156edbe5d124cb264f529"
+  },
+  {
+    "name": "HoeSE_16",
+    "file": "HoeSE_16.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "e7b3e62c9d43cd153c287a795ccdc47f340433091d3d816a35a4951fc96e38ce"
+  },
+  {
+    "name": "HoeSE_17",
+    "file": "HoeSE_17.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "0ec4042183372f9f7459468398ab75b03ea65c057bc12a39b4ed94b4b90eaebf"
+  },
+  {
+    "name": "HoeSE_18",
+    "file": "HoeSE_18.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "5610d4903953d44f2fbe24692288b8fdc4809cf924a2ffde6fcf2ca4a2ca3e24"
+  },
+  {
+    "name": "HoeSE_19",
+    "file": "HoeSE_19.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "c93be7ac1f8da6aa3e43970d0aee4e4b6860a44a05e85188d1ac4b769a0ddca0"
+  },
+  {
+    "name": "HoeSE_20",
+    "file": "HoeSE_20.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "27ba5d8bce1ea88bd0470f17e10a922e537f37e8d878a88a6caa80a32686b16b"
+  },
+  {
+    "name": "HoeSE_21",
+    "file": "HoeSE_21.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "a188d36e56f9ff49f544965a93741b356629e53c8259452ca46d34990a67d04b"
+  },
+  {
+    "name": "HoeSE_22",
+    "file": "HoeSE_22.png",
+    "kind": "sprite",
+    "size": [
+      176,
+      184
+    ],
+    "pivot": [
+      64,
+      132
+    ],
+    "sha256": "9f8eaf73bc14490e7659eaaf34da7170011c1dec8ccfc60592b79f824ec22e8f"
+  },
+  {
+    "kind": "sound",
+    "name": "StepGrass",
+    "file": "StepGrass.wav",
+    "sha256": "6252dd6b359052269878a13d9107030590fef8c46edded2b24e56e04e6f89b5c"
+  },
+  {
+    "kind": "sound",
+    "name": "StepDirt",
+    "file": "StepDirt.wav",
+    "sha256": "4dbbe558693b040bb123c8cca14451197ee799c22c48f104aaa1e8921ed9958e"
+  },
+  {
+    "kind": "sound",
+    "name": "StepWood",
+    "file": "StepWood.wav",
+    "sha256": "5f1fe0c03a969aa3c435b2aae1d1679200f310c68b1f4c226101f4dc3c260305"
+  },
+  {
+    "kind": "sound",
+    "name": "HoeHit",
+    "file": "HoeHit.wav",
+    "sha256": "0c62c922578ee06748f8747b1a20289ab408c1add95337b97cc32e968db9d8e4"
+  },
+  {
+    "kind": "sound",
+    "name": "AxeHit",
+    "file": "AxeHit.wav",
+    "sha256": "e0010452f0ecf7ca4eb351d993e7ea21743bea689dce7ec6a8249d17382bb23a"
+  },
+  {
+    "kind": "sound",
+    "name": "PickHit",
+    "file": "PickHit.wav",
+    "sha256": "b0789713d5de596b961c3533ef32b5dd1d5135622e38b9c06ab7ddb8ecb15c05"
+  },
+  {
+    "kind": "sound",
+    "name": "SickleHit",
+    "file": "SickleHit.wav",
+    "sha256": "323a0b86a55e257c56b526a84e3977d762e7290549bbc67880a05980197d60ba"
+  },
+  {
+    "kind": "sound",
+    "name": "WaterHit",
+    "file": "WaterHit.wav",
+    "sha256": "2dbb88db73518da5d5ceb562d529440e0215999d83b97c77434cdb41cb748fc4"
+  },
+  {
+    "kind": "sound",
+    "name": "SeedHit",
+    "file": "SeedHit.wav",
+    "sha256": "c3ce0b1ffbca35d3b3a3eb904855b9c59eed515509da0805c519ab58d0a819a7"
+  },
+  {
+    "kind": "sound",
+    "name": "DoorSound",
+    "file": "DoorSound.wav",
+    "sha256": "bf348221de2f54e7bc27b3b466a5b2052b78f76e12088fbd1d1ddc9daa6c88f8"
+  }
+]

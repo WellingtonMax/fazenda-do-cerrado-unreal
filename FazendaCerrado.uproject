@@ -1,0 +1,11 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.5",
+  "Category": "Games",
+  "Description": "Fazenda brasileira 2D: Unreal Engine e C++.",
+  "Modules": [
+    {"Name":"FazendaCerrado","Type":"Runtime","LoadingPhase":"Default"},
+    {"Name":"FazendaCerradoEditor","Type":"Editor","LoadingPhase":"Default"}
+  ],
+  "Plugins":[{"Name":"Paper2D","Enabled":true}]
+}

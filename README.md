@@ -1,0 +1,54 @@
+# Fazenda do Cerrado · Unreal Engine
+
+Protótipo de produção 2D top-down de uma fazenda brasileira, em **Unreal Engine 5.5, C++ e Paper2D**. Projeto independente da versão Godot e de Roça de Dentro. A direção artística é rural brasileira/neocolonial, com sprites de pixel art editáveis no Aseprite.
+
+![Prévia de composição com os assets reais (não é captura do Unreal)](Docs/Previa_integracao.png)
+
+## Abrir no Windows
+
+Pré-requisitos: Unreal Engine 5.5 instalado, Visual Studio com desenvolvimento de jogos em C++ e SDK Windows. Não há dependência de marketplace ou plugin pago.
+
+1. Clone ou extraia o repositório.
+2. No PowerShell, na raiz, execute (ajuste a localização do motor):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\Tools\Setup.ps1 -EngineRoot "C:\Program Files\Epic Games\UE_5.5" -Open
+   ```
+3. O script compila o alvo Editor, executa a importação Paper2D de 99 entradas e gera `/Game/Maps/Fazenda`. Depois abre o editor. Pressione Play no mapa Fazenda.
+4. Para recompilar/reimportar, repita o script. No Linux com a engine compilada, use `bash Tools/setup.sh /caminho/UnrealEngine`.
+
+**Estado de validação:** lógica C++ e arquivos de arte testados; o SDK do Unreal não estava disponível no ambiente de desenvolvimento. A primeira compilação UBT, importação de .uasset/.umap e execução com teclado/visual no editor ainda precisam ser confirmadas. A prévia acima é composição estática, não captura do motor. O repositório não contém binário executável.
+
+## Jogabilidade implementada no código
+
+| Controle | Ação |
+| --- | --- |
+| WASD / setas | Mover em oito direções, com colisões |
+| 1 / 2 / 3 / 4 / 5 / 6 | Enxada / machado / picareta / foice / regador / sementes |
+| Espaço ou clique esquerdo | Usar item na célula em frente |
+| E | Entrar/sair da casa, dormir perto da cama |
+| N | Avançar um dia (atalho de teste) |
+| V / B | Vender colheita / comprar semente |
+| F5 / F9 | Salvar / carregar |
+
+O mapa exterior tem 26 × 18 células de 64 px. A casa tem interior de 12 × 8 células, mobília e porta em quatro estados. A enxada prepara a terra; sementes são consumidas; plantas precisam de dois dias regados; a foice colhe ou remove mato; machado e picareta removem recursos. Cada dia dura 20 minutos de jogo real. O inventário e o progresso são persistidos, sem repetir golpes ao carregar.
+
+## Arquitetura e arte
+
+- `Source/FazendaCerrado/Core`: simulação determinística e serialização em C++ puro.
+- `Source/FazendaCerrado/Private`: adaptação de input/tempo, renderização Paper2D, persistência Unreal e HUD em unidades separadas.
+- `Source/FazendaCerradoEditor`: commandlet de importação reproduzível.
+- `ArtSource`: originais e fontes Aseprite, matrizes dos pixels e estudos; personagem V03, solo V06 e casa V03 preservados.
+- `ArtRuntime`: PNG RGBA e WAV originais; manifesto de dimensões, pivôs e hashes.
+- `Tools` e `Tests`: scripts de importação, geração determinística, prévia e verificação.
+
+A caminhada de quatro quadros por direção, as poses de ferramentas não cobertas pelo piloto sudeste da enxada, interior, efeitos sonoros, sombra e porta são **candidatos de integração**, sujeitos à revisão artística. As 22 poses sudeste foram preservadas; não se afirma que todas as ferramentas têm coreografia final.
+
+## Verificar a base sem Unreal
+
+Com C++17, Python 3 e Pillow:
+```bash
+python -m pip install -r requirements.txt
+bash Tools/verify.sh
+```
+
+Veja [arquitetura e próximos marcos](Docs/ARQUITETURA.md) e [roteiro de testes](Docs/QA.md). Não publique ou reutilize a arte fora do projeto sem autorização do autor.

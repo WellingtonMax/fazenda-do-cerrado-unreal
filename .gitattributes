@@ -1,0 +1,8 @@
+*.png binary
+*.aseprite binary
+*.wav binary
+*.uasset binary
+*.umap binary
+*.cpp text eol=lf
+*.h text eol=lf
+*.hpp text eol=lf
