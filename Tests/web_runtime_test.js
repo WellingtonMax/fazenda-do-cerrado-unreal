@@ -1,6 +1,6 @@
 // Exercise the integrated HTML scripts without a browser binary. Not a visual browser test.
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
-const html=fs.readFileSync(path.join(__dirname,'../../Fazenda_do_Cerrado_Teste.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'../Fazenda_do_Cerrado_Teste.html'),'utf8');
 let frame=null,draws=0;
 const ctx={save(){},restore(){},translate(){},rotate(){},fillRect(){},drawImage(){draws++}};
 const nodes=new Map();

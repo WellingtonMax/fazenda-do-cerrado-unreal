@@ -12,9 +12,9 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: bash Tools/verify.sh
-      - run: python Tools/build_web.py
+      - run: python Tools/build_web.py --check
       - run: node Tests/web_model_test.js && node Tests/web_runtime_test.js
-      - run: cp ../Fazenda_do_Cerrado_Teste.html "$RUNNER_TEMP/Fazenda_do_Cerrado_Teste.html"
+      - run: cp Fazenda_do_Cerrado_Teste.html "$RUNNER_TEMP/Fazenda_do_Cerrado_Teste.html"
       - uses: actions/upload-artifact@v4
         with:
           name: html-preview-${{ github.sha }}

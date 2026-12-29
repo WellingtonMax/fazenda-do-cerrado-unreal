@@ -6,7 +6,7 @@ Protótipo de produção 2D top-down de uma fazenda brasileira, em **Unreal Engi
 
 ## Testar agora no navegador
 
-**[Baixar protótipo HTML autocontido](https://github.com/WellingtonMax/fazenda-do-cerrado-unreal/releases/tag/v0.1.0-preview)**. Na seção Assets, baixe `Fazenda_do_Cerrado_Teste.html` e abra no navegador. Funciona offline; não é o executável Unreal.
+**[Baixar protótipo HTML autocontido](https://github.com/WellingtonMax/fazenda-do-cerrado-unreal/releases/download/teste-atual/Fazenda_do_Cerrado_Teste.html)**. Se baixou o ZIP do código-fonte, extraia e abra `Fazenda_do_Cerrado_Teste.html`, na raiz ao lado de `FazendaCerrado.uproject`. Funciona offline; não é o executável Unreal.
 
 ## Abrir no Windows
 
@@ -59,7 +59,7 @@ Veja [arquitetura e próximos marcos](Docs/ARQUITETURA.md) e [roteiro de testes]
 
 ## Prévia HTML independente
 
-Uma versão de teste baseada em Canvas e JavaScript espelha a lógica C++ e usa os mesmos arquivos de arte e áudio. Não é uma exportação Unreal e não substitui o teste do motor. Gere o HTML autocontido (sem servidor ou dependências de rede) com `python Tools/build_web.py` e abra o arquivo Fazenda_do_Cerrado_Teste.html no navegador. Há controles de teclado e toque. Rodar `node Tests/web_model_test.js` e `node Tests/web_runtime_test.js` depois de gerar o HTML verifica regras e integração sem navegador; `python Tests/web_smoke.py` é o teste real com Playwright, que exige Chromium instalado.
+Uma versão de teste baseada em Canvas e JavaScript espelha a lógica C++ e usa os mesmos arquivos de arte e áudio. Não é uma exportação Unreal e não substitui o teste do motor. O HTML autocontido já está na raiz do repositório. Após alterações nos recursos web ou assets, regenere com `python Tools/build_web.py`, inclua o HTML no commit (o CI verifica a sincronização) e abra o arquivo Fazenda_do_Cerrado_Teste.html no navegador. Há controles de teclado e toque. Rodar `node Tests/web_model_test.js` e `node Tests/web_runtime_test.js` depois de gerar o HTML verifica regras e integração sem navegador; `python Tests/web_smoke.py` é o teste real com Playwright, que exige Chromium instalado.
 
 ### Build distribuível (.exe Win64)
 

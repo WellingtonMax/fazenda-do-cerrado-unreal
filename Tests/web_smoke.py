@@ -6,7 +6,7 @@ with sync_playwright() as pw:
     page=browser.new_page(viewport={'width':1200,'height':900})
     err=[]
     page.on('pageerror',lambda e:err.append(str(e)))
-    page.goto((root.parent/'Fazenda_do_Cerrado_Teste.html').as_uri())
+    page.goto((root/'Fazenda_do_Cerrado_Teste.html').as_uri())
     page.wait_for_function("document.querySelector('#loading').classList.contains('hidden')")
     page.screenshot(path=str(root/'Tests/build/web_desktop.png'))
     p=page.evaluate('farm.feet.x')
@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     page.get_by_role('button',name='Carregar',exact=True).click();assert page.evaluate('farm.day')==2
     assert not err,err
     mobile=browser.new_page(viewport={'width':412,'height':915},is_mobile=True,has_touch=True,device_scale_factor=2)
-    mobile.goto((root.parent/'Fazenda_do_Cerrado_Teste.html').as_uri())
+    mobile.goto((root/'Fazenda_do_Cerrado_Teste.html').as_uri())
     mobile.wait_for_function("document.querySelector('#loading').classList.contains('hidden')")
     assert mobile.locator('#pad').is_visible()
     mobile.get_by_role('button',name='Regador').tap();assert mobile.evaluate('farm.selected')==4
