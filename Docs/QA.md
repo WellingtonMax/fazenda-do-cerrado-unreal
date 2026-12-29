@@ -13,3 +13,6 @@
 5. Entrar e sair pela porta nos dois sentidos; verificar quatro quadros, som, bloqueio e colisão da mobília.
 6. Salvar durante e depois de golpe, carregar e usar novamente; sem duplicar recurso ou consumo. Testar F9 dentro da casa.
 7. Revisar visual e ergonomia com o autor. Validar exportação de build e logs no Windows antes de chamar versão de jogável.
+
+## Prévia HTML
+Modelo JavaScript testado em Node: terreno, ferramentas de cultivo, inventário, porta e persistência. Scripts integrados executados com canvas/DOM simulado. Teste visual Chromium não executado: o executável do sistema estava ausente e o download do navegador retornou HTTP 403.

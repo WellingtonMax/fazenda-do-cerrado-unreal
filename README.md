@@ -52,3 +52,7 @@ bash Tools/verify.sh
 ```
 
 Veja [arquitetura e próximos marcos](Docs/ARQUITETURA.md) e [roteiro de testes](Docs/QA.md). Não publique ou reutilize a arte fora do projeto sem autorização do autor.
+
+## Prévia HTML independente
+
+Uma versão de teste baseada em Canvas e JavaScript espelha a lógica C++ e usa os mesmos arquivos de arte e áudio. Não é uma exportação Unreal e não substitui o teste do motor. Gere o HTML autocontido (sem servidor ou dependências de rede) com `python Tools/build_web.py` e abra o arquivo Fazenda_do_Cerrado_Teste.html no navegador. Há controles de teclado e toque. Rodar `node Tests/web_model_test.js` e `node Tests/web_runtime_test.js` depois de gerar o HTML verifica regras e integração sem navegador; `python Tests/web_smoke.py` é o teste real com Playwright, que exige Chromium instalado.
