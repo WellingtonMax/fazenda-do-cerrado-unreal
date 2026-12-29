@@ -69,3 +69,8 @@ Ferramentas de cabo curto e longo mudam a postura e o arco. O ritmo deve transmi
 - Epic Games, passos por superfície e contato de pé: https://dev.epicgames.com/documentation/en-us/unreal-engine/artist-11-add-footstep-sounds-to-a-character
 - Epic Games, importação de áudio: https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-audio-files
 - Freesound, licenças e atribuições: https://freesound.org/help/faq/
+
+## Complemento do estudo artístico (29/12, 09h46)
+- Pedro Medeiros (Saint11), co-criador de arte de Celeste e TowerFall, ensina começar pelas poses-chave antes dos intermediários; aconselha resolver pernas primeiro, braços depois. Usa seis poses quando simplifica, oito a dez ou doze conforme a necessidade: https://www.patreon.com/saint11/posts/simple-walk-14234033 e https://www.patreon.com/saint11/posts/animation-7585006
+- Sandy Gordon decompõe a passada em contato, baixar, passagem, elevar; pequenas mudanças alteram a personalidade: https://www.patreon.com/bandygrass/posts/walk-cycle-7500022
+- Em Aseprite, onion skin e comparação em escala nativa ajudam a corrigir saltos. Não há quantidade universal de pixels: depende da escala, velocidade e projeção. Para nosso sprite de 64×96, testar 1–2 px de oscilação vertical da cabeça/tronco por pose, deslocamento relativo dos pés legível (~3–8 px entre extremos em vista frontal) e swing proporcional dos braços. Esses intervalos são heurísticas candidatas, não regras dos artistas citados. Guardar idle fora do loop de caminhada; 8 poses principais para duas passadas e refinamento para 10–12 se a prévia exigir. Testar a velocidade do jogo versus deslocamento do pé plantado.
