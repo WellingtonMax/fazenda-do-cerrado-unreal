@@ -13,3 +13,5 @@ DerivedDataCache/
 __pycache__/
 Tests/build/
 *.tmp
+
+Packages/

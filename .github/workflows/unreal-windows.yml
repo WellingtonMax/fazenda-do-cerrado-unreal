@@ -1,0 +1,31 @@
+name: Unreal Engine Windows package
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  win64:
+    # Requires a Windows self-hosted runner with UE5.5 and MSVC/Windows SDK.
+    # Registration and this variable must be configured deliberately; no hosted
+    # runner is assumed to have a licensed Unreal installation.
+    if: vars.UE_WINDOWS_RUNNER_READY == 'true'
+    runs-on: [self-hosted, Windows, X64, unreal-5.5]
+    permissions:
+      contents: read
+    concurrency:
+      group: unreal-win64-package
+      cancel-in-progress: false
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile, import, cook and archive
+        shell: powershell
+        run: |
+          .\Tools\Package-Windows.ps1 -EngineRoot $env:UE_ENGINE_ROOT -OutputRoot "${{ runner.temp }}\FazendaCerradoPackages\${{ github.run_id }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FazendaCerrado-Win64-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/FazendaCerradoPackages/${{ github.run_id }}/**/*.zip
+            ${{ runner.temp }}/FazendaCerradoPackages/${{ github.run_id }}/**/*.sha256
+          if-no-files-found: error

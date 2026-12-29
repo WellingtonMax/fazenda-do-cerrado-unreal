@@ -3,6 +3,8 @@ on: [push, pull_request]
 jobs:
   rules-and-assets:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -10,3 +12,41 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: bash Tools/verify.sh
+      - run: python Tools/build_web.py
+      - run: node Tests/web_model_test.js && node Tests/web_runtime_test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: html-preview-${{ github.sha }}
+          path: ../Fazenda_do_Cerrado_Teste.html
+          if-no-files-found: error
+  publish-web:
+    needs: rules-and-assets
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: web-preview-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: html-preview-${{ github.sha }}
+          path: preview
+      - name: Update tested rolling preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          current=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "A newer main commit exists; keeping the latest tested release."
+            exit 0
+          fi
+          notes="HTML tested from commit $GITHUB_SHA. Standalone web mirror, not Unreal executable. Download and open offline."
+          if gh release view teste-atual >/dev/null 2>&1; then
+            gh release upload teste-atual preview/Fazenda_do_Cerrado_Teste.html --clobber
+            gh release edit teste-atual --notes "$notes"
+          else
+            gh release create teste-atual preview/Fazenda_do_Cerrado_Teste.html --target "$GITHUB_SHA" --title "Prévia HTML — último commit testado" --notes "$notes" --prerelease
+          fi

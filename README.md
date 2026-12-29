@@ -60,3 +60,13 @@ Veja [arquitetura e próximos marcos](Docs/ARQUITETURA.md) e [roteiro de testes]
 ## Prévia HTML independente
 
 Uma versão de teste baseada em Canvas e JavaScript espelha a lógica C++ e usa os mesmos arquivos de arte e áudio. Não é uma exportação Unreal e não substitui o teste do motor. Gere o HTML autocontido (sem servidor ou dependências de rede) com `python Tools/build_web.py` e abra o arquivo Fazenda_do_Cerrado_Teste.html no navegador. Há controles de teclado e toque. Rodar `node Tests/web_model_test.js` e `node Tests/web_runtime_test.js` depois de gerar o HTML verifica regras e integração sem navegador; `python Tests/web_smoke.py` é o teste real com Playwright, que exige Chromium instalado.
+
+### Build distribuível (.exe Win64)
+
+Em um Windows com Unreal Engine 5.5 e Visual Studio C++/Windows SDK:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Tools\Package-Windows.ps1 -EngineRoot "C:\Program Files\Epic Games\UE_5.5" -SmokeTest
+```
+O script compila o editor, importa os assets e mapa, executa o BuildCookRun e cria um ZIP da distribuição em `Packages` com SHA-256. Extraia todo o ZIP e execute `FazendaCerrado.exe`; não copie só o .exe. **Nenhum build Win64 foi validado ainda.** O teste opcional verifica que o processo permanece aberto por 12 s; não substitui QA jogável.
+
+O workflow Unreal Engine Windows package fica pronto para um runner Windows com rótulo `unreal-5.5` e `UE_ENGINE_ROOT`, após ativar explicitamente a variável de repositório `UE_WINDOWS_RUNNER_READY=true`. A prévia web é reconstruída a cada atualização testada da main e publicada em [Prévia HTML atual](https://github.com/WellingtonMax/fazenda-do-cerrado-unreal/releases/tag/teste-atual) quando o workflow concluir. O espelhamento de mudanças exclusivamente Unreal para o HTML permanece manual.
